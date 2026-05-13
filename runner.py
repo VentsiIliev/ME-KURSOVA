@@ -13,6 +13,7 @@ Run in Colab:
 """
 
 import math
+from datetime import date
 from reportlab.platypus import (
     SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak,
     HRFlowable,
@@ -579,6 +580,7 @@ def generate_pdf(r, filename="reducer_report.pdf"):
     )
     TI, ST, H1, H2, H3, BD, FM, BU = make_styles()
     el = []
+    report_year = date.today().year
 
     # =========================================================================
     # COVER PAGE
@@ -609,7 +611,7 @@ def generate_pdf(r, filename="reducer_report.pdf"):
         sp(6),
         P(f"<b>Ръководител: {r['rakovoditel']}</b>", BD),
         sp(2),
-        P("Пловдив, 2026", ST),
+        P(f"Пловдив, {report_year}", ST),
         PageBreak(),
     ]
 
