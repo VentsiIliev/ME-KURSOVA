@@ -179,14 +179,6 @@ def render_form(error_message=""):
         <input name="z1" type="number" min="10" step="1" value="{defaults['z1']}" required>
       </label>
       <label>
-        Термообработка z1
-        <input name="heat1" value="{defaults['heat1']}" required>
-      </label>
-      <label>
-        Термообработка z2
-        <input name="heat2" value="{defaults['heat2']}" required>
-      </label>
-      <label>
         HRC z1
         <input name="hrc1" type="number" min="1" step="1" value="{defaults['hrc1']}" required>
       </label>
@@ -230,8 +222,8 @@ class ReducerRequestHandler(BaseHTTPRequestHandler):
                 z1=params["z1"],
                 mat1=DEFAULT_INPUTS["mat1"],
                 mat2=DEFAULT_INPUTS["mat2"],
-                heat1=params["heat1"],
-                heat2=params["heat2"],
+                heat1=DEFAULT_INPUTS["heat1"],
+                heat2=DEFAULT_INPUTS["heat2"],
                 hrc1=params["hrc1"],
                 hrc2=params["hrc2"],
             )
@@ -268,8 +260,6 @@ class ReducerRequestHandler(BaseHTTPRequestHandler):
             "scheme": int(get_text("scheme")),
             "eta": float(get_text("eta")),
             "z1": int(get_text("z1")),
-            "heat1": get_text("heat1"),
-            "heat2": get_text("heat2"),
             "hrc1": int(get_text("hrc1")),
             "hrc2": int(get_text("hrc2")),
         }
